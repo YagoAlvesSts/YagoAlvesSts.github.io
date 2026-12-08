@@ -1,0 +1,13 @@
+---
+import { pessoa } from "../data/site";
+---
+<footer class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[140px] pb-[60px]">
+  <div class="rot">Contato</div>
+  <h2 class="text-[clamp(36px,5vw,72px)] leading-[1.05] font-semibold tracking-tight">Vamos construir algo<br />que funcione de verdade?</h2>
+  <div class="mt-7 flex flex-wrap items-center gap-2.5">
+    <a class="bt bt-p" href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
+    <a class="bt bt-g" href={pessoa.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+    <a class="bt bt-g" href={pessoa.github} target="_blank" rel="me noopener">GitHub</a>
+  </div>
+  <p class="mt-16 text-[13px] text-mut">Padrão de azulejos original, em homenagem aos painéis de Athos Bulcão.</p>
+</footer>

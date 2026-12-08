@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Barra from "../components/Barra.astro";
+import Abertura from "../components/Abertura.astro";
+import Numeros from "../components/Numeros.astro";
+import Projetos from "../components/Projetos.astro";
+import Trajetoria from "../components/Trajetoria.astro";
+import Sobre from "../components/Sobre.astro";
+import Contato from "../components/Contato.astro";
+import { pessoa } from "../data/site";
+---
+<Base titulo="Yago Alves · Engenheiro de software" descricao={`${pessoa.papel} ${pessoa.destaque} ${pessoa.lead}`}>
+  <Barra />
+  <main>
+    <Abertura />
+    <Numeros />
+    <Projetos />
+    <Trajetoria />
+    <Sobre />
+  </main>
+  <Contato />
+</Base>

@@ -1,0 +1,27 @@
+---
+import "../styles/global.css";
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Escuro é o padrão (decisão de 08/12); o claro só vem do botão.
+      // Aplica antes de pintar, para não piscar.
+      try {
+        if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.theme = "claro";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

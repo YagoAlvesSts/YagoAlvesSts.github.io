@@ -1,0 +1,17 @@
+---
+import { pessoa, sobre } from "../data/site";
+---
+<section id="sobre" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
+  <div class="rot">Sobre</div>
+  <div class="mt-10 grid items-start gap-10 md:grid-cols-[320px_1fr]">
+    <img src="/foto.jpg" alt="Yago sorrindo, de braços cruzados, na frente de um painel de azulejos" width="320" height="400"
+      class="aspect-[4/5] w-full max-w-[260px] rounded-[28px] object-cover object-[50%_20%] md:max-w-none" loading="lazy" />
+    <div>
+      <h2 class="h2">{sobre.titulo}</h2>
+      {sobre.paragrafos.map((p, i) => <p class:list={["max-w-[640px]", i === 0 ? "mt-5 text-[19px] leading-relaxed" : "mt-4 text-mut"]}>{p}</p>)}
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        {pessoa.palavras.map((w) => <span class="font-display rounded-full border border-ac px-4.5 py-2.5 text-[15px] font-semibold text-ac">{w}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

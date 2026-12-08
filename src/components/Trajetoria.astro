@@ -1,0 +1,16 @@
+---
+import { trajetoria } from "../data/site";
+---
+<section id="trajetoria" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
+  <div class="rot">Trajetória</div>
+  <h2 class="h2">Cinco anos levando IA e automação para produção.</h2>
+  <ol class="mt-10 grid gap-2.5">
+    {trajetoria.map((t) => (
+      <li class="glass grid items-center gap-2 px-6 py-5 md:grid-cols-[150px_1fr_auto] md:gap-6">
+        <span class="text-sm text-mut tabular-nums">{t.quando}</span>
+        <p class="text-[19px] font-semibold">{t.onde} <small class="text-[15px] font-normal text-mut">· {t.cargo}</small></p>
+        <span class="font-display text-[15px] font-semibold text-ac md:text-right">{t.marca}</span>
+      </li>
+    ))}
+  </ol>
+</section>

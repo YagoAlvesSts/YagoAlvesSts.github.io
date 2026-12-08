@@ -1,0 +1,35 @@
+---
+const links = [["#numeros", "Números"], ["#projetos", "Projetos"], ["#trajetoria", "Trajetória"], ["#sobre", "Sobre"]];
+---
+<nav class="glass fixed top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5" aria-label="Seções">
+  {links.map(([href, nome]) => (
+    <a href={href} class="hidden rounded-full px-3.5 py-2 text-sm font-medium text-mut no-underline hover:bg-line hover:text-fg md:inline">{nome}</a>
+  ))}
+  <div class="ml-1.5 flex rounded-full bg-line p-0.5" role="group" aria-label="Tema">
+    <button type="button" data-tema="escuro" class="tema rounded-full px-2.5 py-1 text-[13px] font-medium text-mut">Escuro</button>
+    <button type="button" data-tema="claro" class="tema rounded-full px-2.5 py-1 text-[13px] font-medium text-mut">Claro</button>
+  </div>
+</nav>
+
+<style>
+  .tema[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .tema { cursor: pointer; }
+</style>
+
+<script>
+  const botoes = document.querySelectorAll<HTMLButtonElement>(".tema");
+  const marcar = () => {
+    const atual = document.documentElement.dataset.theme === "claro" ? "claro" : "escuro";
+    botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === atual)));
+  };
+  botoes.forEach((b) =>
+    b.addEventListener("click", () => {
+      if (b.dataset.tema === "claro") document.documentElement.dataset.theme = "claro";
+      else delete document.documentElement.dataset.theme;
+      try { localStorage.setItem("tema", b.dataset.tema!); } catch {}
+      marcar();
+      dispatchEvent(new Event("tema"));
+    }),
+  );
+  marcar();
+</script>

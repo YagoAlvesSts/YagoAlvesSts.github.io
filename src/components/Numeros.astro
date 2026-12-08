@@ -1,0 +1,35 @@
+---
+import { grupos } from "../data/site";
+const partes = (v: string) => v.split("*").map((p, i) => ({ p, b: i % 2 === 1 }));
+---
+<section id="numeros" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
+  <div class="rot">Em números</div>
+  <h2 class="h2">O que mudou onde eu passei.</h2>
+  {grupos.map((g) => (
+    <>
+      <p class="mt-11 text-sm font-semibold text-mut">{g.titulo}</p>
+      <div class="bento mt-4 grid grid-cols-2 gap-3.5 lg:grid-cols-6">
+        {g.itens.map((n) => (
+          <div class:list={["c glass col-span-2", { "lg:col-span-3": n.largura === 3, "lg:col-span-6": n.largura === 6, dest: n.destaque, w2: n.largura === 2 }]}>
+            <span class="tag">{n.tag}</span>
+            <div>
+              <div class="k">{partes(n.valor).map(({ p, b }) => (b ? <b>{p}</b> : p))}</div>
+              <p>{n.texto}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  ))}
+</section>
+
+<style>
+  .c { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 180px; transition: transform .3s; }
+  .c:hover { transform: translateY(-4px); }
+  .c .k { font-size: clamp(30px, 3.2vw, 46px); }
+  .c.w2 .k { font-size: clamp(28px, 2.6vw, 38px); }
+  .c p { color: var(--mut); font-size: 15px; line-height: 1.45; margin-top: 14px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; }
+  .dest { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 26%, transparent), var(--glass)); }
+  @media (min-width: 1024px) { .c.w2 { grid-column: span 2 / span 2; } }
+</style>

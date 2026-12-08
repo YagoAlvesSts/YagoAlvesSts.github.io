@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+# Foto e currículo vêm da pasta privada (scripts/trazer-privados.sh).
+# Publicados com o ok da Pessoa em 08/12 (missão 45): currículo com telefone.
+
+# Protótipos apontam para a pasta privada e têm textos antigos: ficam só locais.
+prototipos/
