@@ -1,0 +1,41 @@
+---
+import { competencias } from "../data/site";
+---
+<section id="competencias" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
+  <div class="rv rot">Competências</div>
+  <h2 class="rv h2">O que eu uso no dia a dia.</h2>
+  <p class="rv mt-4 max-w-[640px] text-mut">Com IA no meu ciclo de trabalho, a linguagem já não é uma barreira tão custosa de transpor: também trabalho com Java, JavaScript, TypeScript e C/C++ quando o problema pede.</p>
+  <div class="mt-10 grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+    {competencias.map((c) => (
+      <div class:list={["rv glass cp", { prin: c.principal }]}>
+        <h3>{c.grupo}</h3>
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          {c.itens.map((s) => <li class="chip">{s}</li>)}
+        </ul>
+        <p class="fluxo" aria-hidden="true">{c.passos.map((s, k) => <><span style={`--k:${k}`}>{s}</span>{k < 2 && <i style={`--k:${k}`}>→</i>}</>)}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  #competencias { scroll-margin-top: -110px; }
+  .cp { transition: none; opacity: 1; transform: none; /* quem traz o cartão é o mosaico */ padding: 26px; display: flex; flex-direction: column; }
+  /* O conceito em três passos: acende quando o cartão aparece e de novo ao passar por cima. */
+  .fluxo { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 500 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--mut); }
+  .fluxo i { font-style: normal; opacity: .6; }
+  .fluxo span { padding: 3px 8px; border-radius: 7px; border: 1px solid var(--line); }
+  .fluxo span:last-child { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 45%, transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cp.on .fluxo span { animation: passo .9s calc(.5s + var(--k) * .55s) backwards; }
+    .cp.on:hover .fluxo span { animation-name: passo2; animation-delay: calc(var(--k) * .4s); }
+    @keyframes passo { from { opacity: .25; } 45% { opacity: 1; background: var(--sol); color: var(--bg); } }
+    @keyframes passo2 { from { opacity: .25; } 45% { opacity: 1; background: var(--sol); color: var(--bg); } }
+  }
+  .cp h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .chip { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--line); }
+  .prin { background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 22%, transparent), var(--glass)); border-color: color-mix(in srgb, var(--ac) 40%, transparent); }
+  .prin .chip { background: color-mix(in srgb, var(--ac) 18%, transparent); }
+  @media (max-width: 1023px) { .cp { transition: opacity .4s; } }
+  @media (min-width: 1024px) { .prin { grid-row: span 1; } }
+</style>

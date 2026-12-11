@@ -2,21 +2,30 @@
 import Base from "../layouts/Base.astro";
 import Barra from "../components/Barra.astro";
 import Abertura from "../components/Abertura.astro";
+import Competencias from "../components/Competencias.astro";
 import Numeros from "../components/Numeros.astro";
 import Projetos from "../components/Projetos.astro";
-import Trajetoria from "../components/Trajetoria.astro";
 import Sobre from "../components/Sobre.astro";
 import Contato from "../components/Contato.astro";
+import Flecha from "../components/Flecha.astro";
+import Topo from "../components/Topo.astro";
 import { pessoa } from "../data/site";
 ---
 <Base titulo="Yago Alves · Engenheiro de software" descricao={`${pessoa.papel} ${pessoa.destaque} ${pessoa.lead}`}>
   <Barra />
-  <main>
+  <main class="relative pb-[120px]">
+    <Flecha />
     <Abertura />
+    <Competencias />
     <Numeros />
     <Projetos />
-    <Trajetoria />
     <Sobre />
   </main>
   <Contato />
+  <Topo />
 </Base>
+<script>
+  import { viagem } from "../scripts/viagem";
+  viagem();
+</script>
+

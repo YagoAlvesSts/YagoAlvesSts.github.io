@@ -1,0 +1,17 @@
+---
+// Uma linha só, do início ao contato: a ponta acompanha a leitura e pousa no alvo do rodapé.
+// Só CSS: a ponta é sticky e o rastro é recortado pelo trilho.
+---
+<div class="trilho" aria-hidden="true"><div class="cabe"><div class="ponta">
+  <svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 5l6 9 6-9-6 3z" /></svg>
+</div></div></div>
+<style>
+  .trilho { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: min(100%, 1280px); pointer-events: none;
+    top: min(92svh, 900px); bottom: -129px; }
+  .cabe { position: absolute; top: 0; bottom: 0; left: calc(2.6vw - 7px); width: 14px; overflow: clip;
+    background: linear-gradient(var(--line), var(--line)) center / 2px 100% no-repeat; }
+  .ponta { position: sticky; top: 62vh; height: 16px; fill: var(--sol); }
+  .ponta::before { content: ""; position: absolute; left: 6px; bottom: 7px; width: 2px; height: 30000px;
+    background: linear-gradient(to top, var(--sol), var(--folha) 300px, var(--ac) 900px); }
+  .ponta svg { position: relative; display: block; }
+</style>

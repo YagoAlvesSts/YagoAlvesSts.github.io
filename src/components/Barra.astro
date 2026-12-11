@@ -1,35 +1,70 @@
 ---
-const links = [["#numeros", "Números"], ["#projetos", "Projetos"], ["#trajetoria", "Trajetória"], ["#sobre", "Sobre"]];
+import Ofa from "./Ofa.astro";
+const links = [["#competencias", "Competências"], ["#numeros", "Resultados"], ["#projetos", "Projetos"], ["#lugares", "Trajetória"]];
 ---
-<nav class="glass fixed top-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full p-1.5" aria-label="Seções">
-  {links.map(([href, nome]) => (
-    <a href={href} class="hidden rounded-full px-3.5 py-2 text-sm font-medium text-mut no-underline hover:bg-line hover:text-fg md:inline">{nome}</a>
-  ))}
-  <div class="ml-1.5 flex rounded-full bg-line p-0.5" role="group" aria-label="Tema">
-    <button type="button" data-tema="escuro" class="tema rounded-full px-2.5 py-1 text-[13px] font-medium text-mut">Escuro</button>
-    <button type="button" data-tema="claro" class="tema rounded-full px-2.5 py-1 text-[13px] font-medium text-mut">Claro</button>
-  </div>
-</nav>
+<header class="barra glass fixed top-3 left-1/2 z-20 flex w-[min(1180px,calc(100%-24px))] -translate-x-1/2 items-center gap-2 rounded-full p-1.5 pl-2">
+  <a href="#topo" class="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 font-semibold text-fg no-underline" aria-label="Voltar ao topo">
+    <span class="ninho"><Ofa tamanho={26} /><img src="/foto-barra.jpg" alt="" id="foto-barra" /></span>
+    <span class="font-display text-[15px] tracking-tight">Yago Alves</span>
+  </a>
+  <a href="#sobre" class="sobre rounded-full px-3.5 py-2 text-sm font-semibold no-underline">Sobre mim</a>
+  <nav class="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Seções">
+    {links.map(([href, nome]) => (
+      <a href={href} data-secao={href.slice(1)} class="lk rounded-full px-3.5 py-2 text-sm font-medium text-mut no-underline">{nome}</a>
+    ))}
+  </nav>
+  <button type="button" class="tema ml-auto flex items-center gap-2 rounded-full px-3 py-2 text-[13px] font-medium text-mut lg:ml-0" aria-label="Trocar tema">
+    <span class="bola" aria-hidden="true"></span><span class="nome-tema">Escuro</span>
+  </button>
+</header>
 
 <style>
-  .tema[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-  .tema { cursor: pointer; }
+  .sobre { background: var(--fg); color: var(--bg); transition: transform .2s; }
+  .sobre:hover { transform: translateY(-1px); }
+  .lk:hover { background: var(--line); color: var(--fg); }
+  .lk[aria-current="true"] { background: var(--line); color: var(--fg); }
+  /* A foto da abertura pousa aqui e fica enquanto a página rola. */
+  .ninho { position: relative; width: 46px; height: 40px; display: grid; place-items: center; flex: none; }
+  .ninho img { position: absolute; left: 0; top: -3px; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; opacity: 0; box-shadow: 0 0 0 2px var(--sol); }
+  :global(.foto-na-barra) .ninho img { opacity: 1; }
+  :global(.foto-na-barra) .ninho :global(.ofa) { opacity: 0; }
+  .tema { cursor: pointer; border: 1px solid var(--line); }
+  .tema:hover { color: var(--fg); }
+  .bola { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, var(--fg) 50%, var(--bg) 50%); border: 1px solid var(--fg); transition: transform .5s; }
+  :global(:root[data-theme="escuro"]) .bola { transform: rotate(180deg); }
+  @media (max-width: 520px) { .nome-tema { display: none; } }
 </style>
 
 <script>
-  const botoes = document.querySelectorAll<HTMLButtonElement>(".tema");
-  const marcar = () => {
-    const atual = document.documentElement.dataset.theme === "claro" ? "claro" : "escuro";
-    botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === atual)));
+  const botao = document.querySelector<HTMLButtonElement>(".tema")!;
+  const nome = botao.querySelector(".nome-tema")!;
+  const marcar = () => { nome.textContent = document.documentElement.dataset.theme === "escuro" ? "Claro" : "Escuro"; };
+  const trocar = () => {
+    const escuro = document.documentElement.dataset.theme !== "escuro";
+    if (escuro) document.documentElement.dataset.theme = "escuro";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch {}
+    marcar();
+    dispatchEvent(new Event("tema"));
   };
-  botoes.forEach((b) =>
-    b.addEventListener("click", () => {
-      if (b.dataset.tema === "claro") document.documentElement.dataset.theme = "claro";
-      else delete document.documentElement.dataset.theme;
-      try { localStorage.setItem("tema", b.dataset.tema!); } catch {}
-      marcar();
-      dispatchEvent(new Event("tema"));
-    }),
-  );
+  // O tema novo se abre num círculo a partir do botão (View Transitions), onde o navegador permite.
+  botao.addEventListener("click", () => {
+    const r = botao.getBoundingClientRect();
+    document.documentElement.style.setProperty("--vx", `${r.left + r.width / 2}px`);
+    document.documentElement.style.setProperty("--vy", `${r.top + r.height / 2}px`);
+    const doc = document as Document & { startViewTransition?: (f: () => void) => unknown };
+    if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(trocar);
+    else trocar();
+  });
   marcar();
+
+  // Marca na barra a seção que está na tela.
+  const links = document.querySelectorAll<HTMLAnchorElement>(".lk");
+  const ver = new IntersectionObserver(
+    (es) => es.forEach((e) => {
+      links.forEach((l) => { if (l.dataset.secao === e.target.id) l.setAttribute("aria-current", String(e.isIntersecting)); });
+    }),
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  links.forEach((l) => { const s = document.getElementById(l.dataset.secao!); if (s) ver.observe(s); });
 </script>

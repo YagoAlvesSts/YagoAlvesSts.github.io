@@ -3,31 +3,35 @@
 @import "@fontsource/unbounded/600.css";
 @import "@fontsource/unbounded/800.css";
 
-/* Tokens do tema. Escuro é o padrão; o claro vem do botão ou do sistema. */
+/* Tokens do tema. Claro (creme) é o padrão desde 09/12; o escuro vem do botão.
+   Paleta de mata: folha, turquesa, ocre e terra. */
 :root {
-  --bg: #070d10; --fg: #f4f8f8; --mut: #9aaeb0;
-  --ac: #6fd3cb; /* perto da Aqua Splash, Pantone 2027 */
-  --az: #3a6fe0; --sol: #f2b45a;
-  --glass: rgba(22, 34, 38, .55); --line: rgba(255, 255, 255, .09);
-  color-scheme: dark;
-}
-:root[data-theme="claro"] {
-  --bg: #eef3f4; --fg: #0b1517; --mut: #55686a;
-  --ac: #0f8c84; --az: #2457c8; --sol: #b86d0c;
-  --glass: rgba(255, 255, 255, .62); --line: rgba(0, 0, 0, .08);
+  --bg: #f4ecdc; --bg2: #ece2cc; --fg: #1c2a21; --mut: #566357;
+  --ac: #1d7a72; /* turquesa */
+  --folha: #3d7a3a; --sol: #a8731c; /* ocre */ --terra: #6e4b2e;
+  --az: #1d7a72;
+  --glass: rgba(255, 251, 242, .72); --line: rgba(70, 50, 20, .13);
   color-scheme: light;
 }
+:root[data-theme="escuro"] {
+  --bg: #0d1511; --bg2: #121d17; --fg: #f1ebdc; --mut: #a5b0a2;
+  --ac: #5cc6ba; --folha: #86b86c; --sol: #e2b25a; --terra: #c49467;
+  --az: #5cc6ba;
+  --glass: rgba(22, 33, 27, .62); --line: rgba(255, 255, 255, .09);
+  color-scheme: dark;
+}
 
-@theme {
+@theme inline {
   --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
   --font-display: "Unbounded", system-ui, sans-serif;
   --color-bg: var(--bg); --color-fg: var(--fg); --color-mut: var(--mut);
   --color-ac: var(--ac); --color-sol: var(--sol); --color-line: var(--line);
+  --color-folha: var(--folha); --color-terra: var(--terra); --color-bg2: var(--bg2);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { background: var(--bg); color: var(--fg); font: 400 18px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; }
   h1, h2, h3 { font-family: var(--font-display); }
   :focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; border-radius: 8px; }
 }
@@ -35,17 +39,36 @@
 @layer components {
   .glass { background: var(--glass); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6); border: 1px solid var(--line); border-radius: 24px; }
   .rot { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); margin-bottom: 12px; }
-  .h2 { font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -.02em; max-width: 820px; }
+  .h2 { font-weight: 600; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -.02em; max-width: 820px; }
   .bt { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .2s; }
   .bt:hover { transform: translateY(-2px); }
   .bt-p { background: var(--fg); color: var(--bg); }
   .bt-g { border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(18px); }
   .k { font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
   .k b { color: var(--ac); font-weight: 600; }
+  [data-sai] { transition: color .3s; text-decoration: underline dotted var(--sol) 2px; text-underline-offset: 4px; }
+  /* Palavra que viaja pela linha da flecha (scripts/viagem.ts): em pé, na margem, onde não há conteúdo. */
+  .viagem { position: fixed; z-index: 15; left: 0; top: 0; padding: 8px 2px; border-radius: 99px; background: var(--sol); color: var(--bg); font-size: 12px; font-weight: 650; line-height: 16px; writing-mode: vertical-rl; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .viagem.indo { opacity: 1; }
+  [data-pousa].pousou { animation: pousa 1.4s; }
+  @keyframes pousa { 30% { color: var(--sol); } }
+  /* Nó da seção sobre a linha da flecha (Flecha.astro). */
+  section > .rot, .alvo { position: relative; }
+  section > .rot::before, .alvo::before { content: ""; position: absolute; top: 50%; left: calc(-3.4vw - 5px); width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--bg); border: 2px solid var(--sol); }
+  .alvo::before { left: calc(-3.4vw - 9px); width: 18px; height: 18px; margin-top: -9px; background: radial-gradient(circle, var(--sol) 3px, transparent 4px); }
+  /* Revelação suave ao rolar (desligada com movimento reduzido). */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rv.on { opacity: 1; transform: none; }
   .selo { display: inline-block; margin-left: 10px; vertical-align: middle; font: 600 11px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--sol); color: var(--sol); }
 }
 
+/* Troca de tema: o novo se abre num círculo a partir do botão. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: abre .6s cubic-bezier(.2,.7,.2,1); }
+@keyframes abre { from { clip-path: circle(0 at var(--vx, 90%) var(--vy, 0)); } to { clip-path: circle(150vmax at var(--vx, 90%) var(--vy, 0)); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; }
   *, *::before, *::after { transition: none !important; }
 }

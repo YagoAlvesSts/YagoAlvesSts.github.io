@@ -1,17 +1,178 @@
 ---
-import { pessoa, sobre } from "../data/site";
+import { pessoa, sobre, lugares, destaques } from "../data/site";
+const porId = Object.fromEntries(lugares.map((l) => [l.id, l]));
 ---
 <section id="sobre" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
-  <div class="rot">Sobre</div>
-  <div class="mt-10 grid items-start gap-10 md:grid-cols-[320px_1fr]">
-    <img src="/foto.jpg" alt="Yago sorrindo, de braços cruzados, na frente de um painel de azulejos" width="320" height="400"
-      class="aspect-[4/5] w-full max-w-[260px] rounded-[28px] object-cover object-[50%_20%] md:max-w-none" loading="lazy" />
+  <div class="rv rot">Sobre mim</div>
+  <div class="grid items-start gap-10 md:grid-cols-[minmax(200px,300px)_1fr]">
+    <div class="rv retrato">
+      <img src="/foto.jpg" alt="Yago sorrindo, de braços cruzados, na frente de um painel de azulejos" width="380" height="380"
+        class="aspect-square w-full rounded-full object-cover object-[50%_20%]" loading="lazy" />
+    </div>
     <div>
-      <h2 class="h2">{sobre.titulo}</h2>
-      {sobre.paragrafos.map((p, i) => <p class:list={["max-w-[640px]", i === 0 ? "mt-5 text-[19px] leading-relaxed" : "mt-4 text-mut"]}>{p}</p>)}
-      <div class="mt-6 flex flex-wrap gap-2.5">
+      <h2 class="rv nome-g">{pessoa.nome.join(" ")}</h2>
+      <p class="rv mt-2 text-[19px] font-semibold text-ac">{sobre.titulo}</p>
+      <p class="rv mt-5 max-w-[640px] text-[19px] leading-relaxed">
+        {sobre.empresas.antes}{sobre.empresas.ids.map((id, i) => (
+          <>{i === 1 && ". Antes, passei pela "}{i > 1 && " e pela "}<button type="button" class="empresa" data-abre={id} data-sai={i === 0 ? id : undefined} aria-haspopup="dialog" aria-expanded="false" aria-controls={`janela-${id}`}>{porId[id].onde}</button></>
+        ))}{sobre.empresas.depois}
+      </p>
+      {sobre.paragrafos.map((p, i) => <p class:list={["rv max-w-[640px]", "mt-4 text-mut"]}>{p}</p>)}
+      <div class="rv mt-6 flex flex-wrap gap-2.5">
         {pessoa.palavras.map((w) => <span class="font-display rounded-full border border-ac px-4.5 py-2.5 text-[15px] font-semibold text-ac">{w}</span>)}
       </div>
     </div>
   </div>
+
+  <div id="lugares" class="pt-[100px]">
+    <div class="rv rot">Trajetória</div>
+    <h2 class="rv h2">Lugares por onde passei.</h2>
+    <div class="lista mt-10">
+      {lugares.map((l) => (
+        <details class="rv lugar" name="lugar" id={`lugar-${l.id}`}>
+          <summary>
+            <span class="quando">{l.quando}</span>
+            <span class="quem">
+              <b class="onde"><span data-pousa={l.id === sobre.empresas.ids[0] ? l.id : undefined}>{l.onde}</span></b>
+              <span class="cargo">{l.cargo}</span>
+            </span>
+            <span class="marca">{l.resumo}</span>
+            <span class="mais" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="corpo"><ul>{l.mais.map((m) => <li>{m}</li>)}</ul></div>
+        </details>
+      ))}
+    </div>
+    <div class="rv mt-8 flex flex-wrap gap-2.5">
+      <a class="bt bt-g" href="#competencias">↑ Voltar para competências</a>
+      <a class="bt bt-g" href="#topo">↑ Voltar ao topo</a>
+    </div>
+  </div>
+
+  {sobre.empresas.ids.map((id) => (
+    <div class="janela" id={`janela-${id}`} popover="manual" role="dialog" aria-label={porId[id].onde}>
+      <p class="text-sm text-mut">{porId[id].cargo}</p>
+      <ul>{destaques[id].map((d) => <li>{d}</li>)}</ul>
+      <a class="saiba" href={`#lugar-${id}`} data-vai={id}>Saiba mais <span aria-hidden="true">→</span></a>
+    </div>
+  ))}
 </section>
+
+<style>
+  .retrato img { box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px color-mix(in srgb, var(--sol) 60%, transparent); }
+  .empresa { text-decoration: none; font: inherit; font-weight: 650; color: var(--ac); cursor: pointer; padding: 0 2px; border-bottom: 2px solid color-mix(in srgb, var(--ac) 40%, transparent); transition: border-color .2s, background .2s; border-radius: 4px 4px 0 0; }
+  .empresa:hover { border-color: var(--ac); background: color-mix(in srgb, var(--ac) 10%, transparent); }
+  .janela { position: fixed; inset: auto; margin: 0; width: min(320px, calc(100vw - 24px)); padding: 18px 20px; color: var(--fg); background: linear-gradient(var(--glass), var(--glass)), var(--bg); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.2);
+    opacity: 0; transform: translateY(6px); transition: opacity .18s, transform .22s, overlay .22s allow-discrete, display .22s allow-discrete; }
+  .janela:popover-open { opacity: 1; transform: none; }
+  @starting-style { .janela:popover-open { opacity: 0; transform: translateY(6px); } }
+  .janela ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .janela li { font-size: 14px; font-weight: 550; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 15%, transparent); }
+  .saiba { display: inline-flex; gap: 6px; padding: 6px 0; font-size: 15px; font-weight: 650; color: var(--ac); }
+  .saiba:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .lugar:target, .lugar.aceso { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 25%, transparent); transition: box-shadow .6s; }
+  .nome-g { font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: .95; letter-spacing: -.035em; }
+  /* Fechado é uma linha fina; aberto cresce para os lados e ganha respiro. */
+  .lista { display: grid; border-top: 1px solid var(--line); }
+  .lugar { border-bottom: 1px solid var(--line); border-radius: 0; transition: margin .4s cubic-bezier(.2,.7,.2,1), border-radius .4s, background .3s; }
+  .lugar summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 20px; align-items: center; min-height: 48px; padding: 7px 4px; transition: padding .4s cubic-bezier(.2,.7,.2,1); }
+  .lugar summary::-webkit-details-marker { display: none; }
+  .lugar summary:hover .onde { color: var(--ac); }
+  .quando { font-size: 14px; color: var(--mut); font-variant-numeric: tabular-nums; grid-column: 1; grid-row: 2; display: none; }
+  .quem { min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+  .onde { font-size: 18px; font-weight: 650; transition: font-size .4s cubic-bezier(.2,.7,.2,1), color .2s; }
+  .cargo { font-size: 14px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .marca { display: none; font-size: 14px; font-weight: 600; color: var(--ac); }
+  .lugar[open] { margin: 14px calc(-1 * min(2.4vw, 28px)); border: 1px solid var(--line); border-radius: 28px; background: var(--glass); }
+  .lugar[open] summary { padding: 30px min(5vw, 38px) 16px; }
+  .lugar[open] .onde { font-size: 34px; font-family: var(--font-display); letter-spacing: -.02em; }
+  .lugar[open] .quem { display: grid; gap: 4px; }
+  .lugar[open] .cargo { white-space: normal; font-size: 16px; }
+  .lugar[open] .quando { display: block; }
+  @media (min-width: 900px) {
+    .lugar summary { grid-template-columns: 120px minmax(0,1fr) auto auto; }
+    .quando { display: block; grid-column: auto; grid-row: auto; }
+    .marca { display: block; }
+  }
+  .mais { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--mut); white-space: nowrap; }
+  .mais i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .35s; }
+  .mais i::before, .mais i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.6px; background: currentColor; transform: translate(-50%, -50%); }
+  .mais i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .35s; }
+  .lugar[open] .mais i { transform: rotate(180deg); }
+  .lugar[open] .mais i::after { transform: translate(-50%, -50%) rotate(0); }
+  .lugar summary:hover .mais { color: var(--fg); }
+  .corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+  .corpo > ul { overflow: hidden; display: grid; gap: 14px 40px; padding: 0 min(5vw, 38px); }
+  @media (min-width: 900px) { .corpo > ul { grid-template-columns: 1fr 1fr; padding-left: calc(38px + 140px); } }
+  .lugar[open] .corpo { grid-template-rows: 1fr; }
+  .lugar[open] .corpo > ul { padding-top: 8px; padding-bottom: 38px; }
+  .corpo li { position: relative; padding-left: 20px; color: var(--mut); font-size: 18px; }
+  .corpo li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--sol); }
+</style>
+
+<script>
+  // Passar por cima da empresa mostra as palavras-chave; o clique fica para "Saiba mais".
+  // Sem mouse: o toque ou o foco do teclado fazem o papel de passar por cima.
+  let some = 0;
+  const pares = [...document.querySelectorAll<HTMLButtonElement>("[data-abre]")].map((b) => ({ b, j: document.getElementById(`janela-${b.dataset.abre}`)! }));
+  const aberta = (j: HTMLElement) => j.matches(":popover-open");
+  const fecha = () => { clearTimeout(some); pares.forEach(({ b, j }) => { if (aberta(j)) j.hidePopover(); b.setAttribute("aria-expanded", "false"); }); };
+  const fechaJa = () => { clearTimeout(some); some = window.setTimeout(fecha, 220); };
+  pares.forEach(({ b, j }) => {
+    const abre = () => {
+      clearTimeout(some);
+      if (aberta(j)) return;
+      fecha();
+      j.showPopover();
+      b.setAttribute("aria-expanded", "true");
+      const r = b.getBoundingClientRect(), w = j.offsetWidth, h = j.offsetHeight;
+      j.style.left = `${Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2))}px`;
+      j.style.top = `${r.bottom + 8 + h < innerHeight ? r.bottom + 8 : Math.max(12, r.top - h - 8)}px`;
+    };
+    for (const e of [b, j]) {
+      e.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") abre(); });
+      e.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") fechaJa(); });
+      e.addEventListener("focusout", (ev) => { const t = ev.relatedTarget as Node | null; if (t !== b && !j.contains(t)) fechaJa(); });
+      e.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { b.focus(); fecha(); } });
+    }
+    let tipo = "mouse";
+    b.addEventListener("pointerdown", (ev) => { tipo = ev.pointerType; });
+    b.addEventListener("focus", () => { if (b.matches(":focus-visible")) abre(); });
+    b.addEventListener("click", (ev) => { if (ev.detail === 0 || tipo !== "mouse") abre(); });
+    // Tab depois do nome entra na janela.
+    b.addEventListener("keydown", (ev) => { if (ev.key === "Tab" && !ev.shiftKey && aberta(j)) { ev.preventDefault(); j.querySelector("a")!.focus(); } });
+  });
+  document.addEventListener("pointerdown", (ev) => { const t = ev.target as Node; if (!pares.some(({ b, j }) => b.contains(t) || j.contains(t))) fecha(); });
+  addEventListener("scroll", fecha, { passive: true });
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-vai]").forEach((a) =>
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      fecha();
+      const alvo = document.getElementById(`lugar-${a.dataset.vai}`) as HTMLDetailsElement;
+      alvo.open = true;
+      alvo.querySelector("summary")!.focus({ preventScroll: true });
+      alvo.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      alvo.classList.add("aceso");
+      setTimeout(() => alvo.classList.remove("aceso"), 2200);
+    }),
+  );
+
+  // Só um lugar fica aberto (name="lugar"). Se o que fecha está acima, a linha clicada não sai de baixo do cursor.
+  document.querySelectorAll<HTMLDetailsElement>(".lugar").forEach((l) =>
+    l.querySelector("summary")!.addEventListener("click", () => {
+      if (l.open) return;
+      const topo = l.getBoundingClientRect().top, ate = performance.now() + 480;
+      let mexeu = false;
+      const solta = () => { mexeu = true; };
+      addEventListener("wheel", solta, { once: true, passive: true });
+      addEventListener("touchmove", solta, { once: true, passive: true });
+      const segura = () => {
+        const d = l.getBoundingClientRect().top - topo;
+        if (Math.abs(d) > .5) scrollBy({ top: d, behavior: "instant" });
+        if (!mexeu && performance.now() < ate) requestAnimationFrame(segura);
+      };
+      requestAnimationFrame(segura);
+    }),
+  );
+</script>

@@ -12,16 +12,25 @@ const { titulo, descricao } = Astro.props;
     <meta name="description" content={descricao} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
+    <meta name="theme-color" content="#f4ecdc" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
-      // Escuro é o padrão (decisão de 08/12); o claro só vem do botão.
+      // Claro (creme) é o padrão desde 09/12; o escuro só vem do botão.
       // Aplica antes de pintar, para não piscar.
       try {
-        if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.theme = "claro";
+        if (localStorage.getItem("tema") === "escuro") document.documentElement.dataset.theme = "escuro";
       } catch {}
     </script>
   </head>
   <body>
     <slot />
+    <script>
+      // Revela cada bloco .rv quando ele entra na tela.
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

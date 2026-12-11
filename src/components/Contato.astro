@@ -1,13 +1,21 @@
 ---
 import { pessoa } from "../data/site";
 ---
-<footer class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[140px] pb-[60px]">
-  <div class="rot">Contato</div>
-  <h2 class="text-[clamp(36px,5vw,72px)] leading-[1.05] font-semibold tracking-tight">Vamos construir algo<br />que funcione de verdade?</h2>
-  <div class="mt-7 flex flex-wrap items-center gap-2.5">
-    <a class="bt bt-p" href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
-    <a class="bt bt-g" href={pessoa.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
-    <a class="bt bt-g" href={pessoa.github} target="_blank" rel="me noopener">GitHub</a>
+<footer id="contato" class="fim">
+  <div class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px] pb-[60px]">
+    <div class="rot alvo">Contato</div>
+    <h2 class="rv text-[clamp(32px,5vw,72px)] leading-[1.08] font-semibold tracking-tight">Vamos construir algo<br class="hidden md:block" /> que funcione de verdade?</h2>
+    <div class="rv mt-7 flex flex-wrap items-center gap-2.5">
+      <a class="bt bt-p max-w-full [overflow-wrap:anywhere]" href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
+      <a class="bt bt-g" href={pessoa.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+      <a class="bt bt-g" href={pessoa.github} target="_blank" rel="me noopener">GitHub</a>
+    </div>
+    <p class="mt-16 text-[13px] text-mut">Desenhado e construído para este site.</p>
   </div>
-  <p class="mt-16 text-[13px] text-mut">Padrão de azulejos original, em homenagem aos painéis de Athos Bulcão.</p>
 </footer>
+<style>
+  /* O fim da página é a mata fechada: sempre escuro, nos dois temas. */
+  .fim { --bg: #12241b; --fg: #f1ebdc; --mut: #a9b8a8; --ac: #5cc6ba; --folha: #86b86c; --sol: #e2b25a; --terra: #c49467;
+    --glass: rgba(255,255,255,.06); --line: rgba(255,255,255,.14);
+    position: relative; z-index: 1; overflow: hidden; margin-top: 0; background: var(--bg); color: var(--fg); }
+</style>

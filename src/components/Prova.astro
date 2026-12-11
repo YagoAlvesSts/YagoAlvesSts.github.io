@@ -1,0 +1,87 @@
+---
+// O desenho do próprio dado: o que o cartão diz, mostrado em vez de enfeitado.
+interface Props { tipo: string }
+const { tipo } = Astro.props;
+const [nome, ...args] = tipo.split(":");
+const n = args.map(Number);
+---
+<div class={`prova p-${nome}`} aria-hidden="true">
+  {nome === "barra" && <><i class="antes"></i><i class="depois" style={`--ate:${n[0]}%`}></i></>}
+  {nome === "pontos" && <div class={n[0] > 100 ? "grade fina" : "grade"}>{Array.from({ length: n[0] }, (_, i) => <i class:list={{ ja: i < (n[1] || 0) }} style={`--i:${Math.max(0, i - (n[1] || 0)) / (n[0] - (n[1] || 0))}`}></i>)}</div>}
+  {nome === "agentes" && (
+    <svg viewBox="0 0 260 64">
+      <path class="fio" d="M20 32H92M92 32C120 32 120 12 148 12M92 32C120 32 120 52 148 52M168 12C196 12 196 32 224 32M168 52C196 52 196 32 224 32" />
+      <path class="msg" pathLength="100" d="M20 32H92C120 32 120 12 148 12H168C196 12 196 32 224 32" />
+      <path class="msg dois" pathLength="100" d="M20 32H92C120 32 120 52 148 52H168C196 52 196 32 224 32" />
+      {[[20, 32], [92, 32], [158, 12], [158, 52], [232, 32]].map(([x, y]) => <circle cx={x} cy={y} r="8" />)}
+    </svg>
+  )}
+  {nome === "funil" && (
+    // Robôs espalhados, cada um do seu jeito, entram em ordem numa plataforma só.
+    <svg viewBox="0 0 260 92" class="robos">
+      <rect class="plat" x="150" y="4" width="104" height="66" rx="12" /><text x="202" y="87">uma plataforma</text>
+      <path class="seta" d="M112 37h22m-6-6 6 6-6 6" />
+      {[[14, 20, -18], [52, 10, 12], [90, 24, -8], [22, 58, 20], [60, 50, -14], [94, 62, 10]].map(([x, y, g], i) => {
+        const fx = 172 + (i % 3) * 30, fy = 25 + Math.floor(i / 3) * 28;
+        return <>
+          <g class="bot rastro" transform={`translate(${x} ${y}) rotate(${g})`}><rect x="-9" y="-7" width="18" height="14" rx="4" /><path d="M0-7v-4" /></g>
+          <g transform={`translate(${fx} ${fy})`}><g class="bot" style={`--dx:${x - fx}px;--dy:${y - fy}px;--g:${g}deg;--d:${i * 130}ms`}><rect x="-9" y="-7" width="18" height="14" rx="4" /><path d="M0-7v-4" /><circle cx="-3.5" cy="0" r="1.8" /><circle cx="3.5" cy="0" r="1.8" /></g></g>
+        </>;
+      })}
+    </svg>
+  )}
+  {nome === "cadeado" && (
+    <svg viewBox="0 0 260 64">
+      <path class="fio" d="M24 32H112M148 32H236" /><path class="msg" pathLength="100" d="M24 32H236" />
+      <circle cx="18" cy="32" r="8" /><circle cx="242" cy="32" r="8" />
+      <path class="arco" d="M121 28v-7a9 9 0 0 1 18 0v7" /><rect x="115" y="27" width="30" height="24" rx="7" />
+    </svg>
+  )}
+  {nome === "lista" && (
+    <svg viewBox="0 0 260 64">
+      {[10, 32, 54].map((y, i) => <g style={`--d:${i * 350}ms`}><path class="ok" pathLength="100" d={`M16 ${y}l6 6 11-12`} /><path class="linha" pathLength="100" d={`M50 ${y}H${[210, 170, 235][i]}`} /></g>)}
+    </svg>
+  )}
+</div>
+<style>
+  .prova { --mov: cubic-bezier(.2,.7,.2,1); }
+  svg { display: block; width: 100%; max-width: 300px; height: auto; overflow: visible; }
+  svg * { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  svg circle, svg rect { fill: var(--ac); }
+  .fio, .linha { stroke: var(--mut); opacity: .45; }
+  .arco { stroke: var(--ac); }
+  .ok { stroke: var(--folha); }
+  .msg { stroke: var(--sol); stroke-width: 4; stroke-dasharray: 8 200; stroke-dashoffset: 8; }
+  .p-barra { display: grid; gap: 6px; }
+  .p-barra i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+  .p-barra .depois { background: var(--ac); width: var(--ate); min-width: 8px; }
+  .grade { display: flex; flex-wrap: wrap; gap: 5px; }
+  .grade i { width: 10px; height: 10px; border-radius: 3px; background: var(--ac); }
+  .grade .ja { background: var(--mut); opacity: .55; }
+  .fina { gap: 3px; } .fina i { width: 7px; height: 7px; border-radius: 2px; background: var(--folha); }
+  svg .plat { fill: none; stroke: var(--ac); }
+  .seta { stroke: var(--mut); opacity: .6; }
+  .robos text { fill: var(--mut); font: 600 11px var(--font-sans); text-anchor: middle; }
+  svg .bot rect { fill: var(--ac); } .bot path { stroke: var(--ac); stroke-width: 2; } svg .bot circle { fill: var(--bg); }
+  svg .rastro rect { fill: none; stroke: var(--mut); stroke-width: 1.2; stroke-dasharray: 2 3; opacity: .6; } .rastro path { stroke: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.rv.on) .msg { animation: passa 2.6s .6s linear 2; }
+    :global(.rv.on) .dois { animation-delay: 1.2s; }
+    :global(.c:hover) .msg { animation: passa2 2s linear infinite; }
+    @keyframes passa { to { stroke-dashoffset: -100; } }
+    @keyframes passa2 { to { stroke-dashoffset: -100; } }
+    /* "Depois" parte do tamanho de "antes" e encolhe até a proporção real. */
+    :global(.rv.on) .depois { animation: encolhe 1.5s .4s var(--mov) backwards; }
+    @keyframes encolhe { from { width: 100%; background: var(--mut); } }
+    :global(.rv.on) .grade i:not(.ja) { animation: acende .4s calc(.4s + var(--i) * 1.8s) backwards; }
+    @keyframes acende { from { background: var(--line); transform: scale(.6); } }
+    :global(.rv.on) .bot:not(.rastro) { animation: entra 1.1s calc(.7s + var(--d)) var(--mov) backwards; }
+    @keyframes entra { from { transform: translate(var(--dx), var(--dy)) rotate(var(--g)); } }
+    :global(.rv.on) .arco { animation: fecha .5s 1.4s var(--mov) backwards; }
+    @keyframes fecha { from { transform: translateY(-7px); } }
+    .ok, .linha { stroke-dasharray: 100; }
+    :global(.rv.on) .ok, :global(.rv.on) .linha { animation: risca .6s calc(.5s + var(--d)) backwards; }
+    @keyframes risca { from { stroke-dashoffset: 100; opacity: 0; } }
+  }
+</style>

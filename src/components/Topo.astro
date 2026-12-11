@@ -1,0 +1,26 @@
+---
+// Botão "voltar ao topo": aparece depois de descer e mostra o quanto da página já foi lido.
+---
+<a href="#topo" class="topo glass" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" class="trilha" /><circle cx="22" cy="22" r="20" class="feito" pathLength="100" /></svg>
+  <span aria-hidden="true">↑</span>
+</a>
+<style>
+  .topo { position: fixed; right: 20px; bottom: 20px; z-index: 20; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--fg); text-decoration: none; font-weight: 700; opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .topo.ver { opacity: 1; transform: none; pointer-events: auto; }
+  .topo svg { position: absolute; inset: 2px; transform: rotate(-90deg); }
+  .trilha, .feito { fill: none; stroke-width: 2.5; }
+  .trilha { stroke: var(--line); }
+  .feito { stroke: var(--ac); stroke-dasharray: 100; stroke-dashoffset: var(--falta, 100); stroke-linecap: round; }
+</style>
+<script>
+  const b = document.querySelector<HTMLAnchorElement>(".topo")!;
+  const anda = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    b.classList.toggle("ver", scrollY > innerHeight * .7);
+    b.style.setProperty("--falta", String(100 - (max > 0 ? (scrollY / max) * 100 : 0)));
+  };
+  addEventListener("scroll", anda, { passive: true });
+  anda();
+</script>

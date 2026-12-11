@@ -2,30 +2,27 @@
 import { projetos } from "../data/site";
 ---
 <section id="projetos" class="relative z-[2] mx-auto max-w-[1280px] px-[6vw] pt-[120px]">
-  <div class="rot">Projetos meus</div>
-  <h2 class="h2">Construo para mim o que eu gostaria de usar.</h2>
+  <div class="rv rot">Projetos meus</div>
+  <h2 class="rv h2">Construo para mim o que eu gostaria de usar.</h2>
   <div class="mt-10 grid gap-3.5 md:grid-cols-2">
     {projetos.map((p) => (
-      <article class="pj glass">
+      <article class="rv pj glass">
         <canvas class="relevo" aria-hidden="true"></canvas>
         <span class="tag">{p.tag}</span>
-        <h3>{p.nome}{p.selo && <span class="selo">{p.selo}</span>}</h3>
+        <h3><span data-pousa={p.nome === "Finan" ? "finan" : undefined}>{p.nome}</span>{p.selo && <span class="selo">{p.selo}</span>}</h3>
         <p class="text-mut">{p.resumo}</p>
-        <div class="my-5 flex flex-wrap gap-1.5">
+        <div class="mt-auto pt-6 flex flex-wrap gap-1.5">
           {p.stack.map((s) => <span class="rounded-full bg-line px-2.5 py-1 text-xs font-medium">{s}</span>)}
         </div>
-        <ul class="mt-auto grid gap-2">
-          {p.pontos.map(([t, d]) => <li class="text-[15px] text-mut"><b class="font-semibold text-fg">{t}</b> {d}</li>)}
-        </ul>
       </article>
     ))}
   </div>
 </section>
 
 <style>
-  .pj { padding: 32px; position: relative; overflow: hidden; min-height: 360px; display: flex; flex-direction: column; }
+  .pj { padding: 32px; position: relative; overflow: hidden; min-height: 240px; display: flex; flex-direction: column; }
   .pj > *:not(canvas) { position: relative; }
-  .relevo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; }
+  .relevo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .25; }
   .pj h3 { font-weight: 600; font-size: 30px; letter-spacing: -.02em; margin: 10px 0; }
   .tag { font-size: 12px; font-weight: 600; color: var(--mut); letter-spacing: .06em; text-transform: uppercase; }
 </style>
